@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0064B0">
+<title>Liberalerna</title>
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<meta property="og:image" content="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  skolpresentation med valkampanjens tydlighet: stora ord, få färger, inga effekter
+   IDEA   en lång affischvägg i partiets blå där kameran glider vidare i stället för att byta bild
+   PICTURE blåklint, historiebandet som delas 1923 och enas 1934, tillväxtcirkeln, ISK-staplar, opinionskurvan
+   COLOUR partiblå mark, djupblått fält i mitten, ljust himmelsfält för budskapen, gul bara för det viktigaste
+   TYPE   Archivo kondenserad 800 för rubriker, Archivo 400–600 för text
+   LAYOUT stationer på ett sammanhängande plan i en slinga; varje station 16:9 så den fyller skärmen */
+:root{color-scheme:light;--blue:#0064B0;--deep:#00498A;--sky:#8CC4EE;--pale:#EAF4FC;--ink:#0A2647;--yel:#FFD100;--soft:#A9D3F5;--pa:#7DB7EA;--pb:#BFDDF6;--pc:#0B3A7E}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--blue);color:#fff;font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#world{position:absolute;left:0;top:0;width:7800px;height:8100px;transform-origin:0 0}
+#bg{position:absolute;inset:0;width:7800px;height:8100px;overflow:visible}
+.fl{--fp:#2A84D0;--fp2:#3B92DA;--fc:#8CC4EE;--fs:#1C74C0}
+.fl.d{--fp:#0F5FA6;--fp2:#1A69AF;--fc:#4F97D2;--fs:#0B5596}
+.fl.l{--fp:#D2E6F7;--fp2:#DCEDFA;--fc:#FFFFFF;--fs:#DDEBF7}
+.slot{position:relative}
+.st{position:absolute}
+.st>*{position:absolute}
+.b{color:#fff}
+.l{color:var(--ink)}
+.hero{font-size:212px;line-height:.92;font-weight:900;font-stretch:82%;letter-spacing:-.025em;margin:0}
+.h1{font-size:92px;line-height:1.02;font-weight:800;font-stretch:84%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.st .h3{font-size:54px;line-height:1.05;font-weight:800;font-stretch:86%;letter-spacing:-.015em;margin:0 0 22px;text-wrap:balance}
+.lab{font-size:26px;font-weight:600;margin:0 0 14px;color:var(--soft)}
+.l .lab{color:var(--blue)}
+.lead{font-size:38px;line-height:1.3;margin:0;font-weight:500}
+.st p,.st li{font-size:30px;line-height:1.38}
+.st p{margin:0 0 18px}
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative;padding-left:40px;margin-bottom:16px}
+.list li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:16px;border-radius:50%;background:var(--yel)}
+.l .list li::before{background:var(--blue)}
+.small{font-size:23px!important;line-height:1.4!important;opacity:.85}
+.rule{border-top:3px solid currentColor;padding-top:18px}
+.disc{border-radius:50%;background:#2B80CB}
+.group{background:radial-gradient(circle closest-side at 50% 60%,#2B80CB 99.4%,transparent 100%);-webkit-mask:linear-gradient(#000,#000) top/100% 60% no-repeat,radial-gradient(circle closest-side at 50% 60%,#000 99.4%,transparent 100%);mask:linear-gradient(#000,#000) top/100% 60% no-repeat,radial-gradient(circle closest-side at 50% 60%,#000 99.4%,transparent 100%)}
+.group img{position:absolute;bottom:0;width:auto}
+.person img{-webkit-mask:linear-gradient(#000,#000) top/100% var(--my,56%) no-repeat,radial-gradient(circle closest-side at 50% var(--my,56%),#000 99.4%,transparent 100%);mask:linear-gradient(#000,#000) top/100% var(--my,56%) no-repeat,radial-gradient(circle closest-side at 50% var(--my,56%),#000 99.4%,transparent 100%)}
+.fb{--fp:#8CC4EE;--fp2:#BFDDF6;--fc:#FFD100;--fs:#2B80CB}
+.person img,.poster img{display:none;position:absolute;inset:0;width:100%;height:100%}
+.person img{object-fit:contain;object-position:50% 100%}
+.poster img{object-fit:cover}
+.has img{display:block}
+.has .sil,.has .ph{display:none}
+.sil{position:absolute;left:12%;bottom:3%;width:76%;height:86%;fill:rgba(255,255,255,.16)}
+.hint,.rm{display:none}
+body.edit .slot{outline:4px dashed var(--yel);outline-offset:-4px;cursor:pointer}
+body.edit .slot .hint{display:block;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--blue);font-size:22px;font-weight:700;padding:8px 16px;border-radius:999px}
+body.edit .slot.own .rm{display:block;position:absolute;right:10px;top:10px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--blue);font:700 30px/1 Archivo,sans-serif;cursor:pointer}
+.slot.over{outline:6px solid var(--yel)!important}
+.poster{background:#fff;color:var(--blue);overflow:hidden}
+.ph{position:absolute;inset:0;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blue);color:#fff}
+.ph b{font-size:58px;line-height:.98;font-weight:900;font-stretch:80%;letter-spacing:-.02em}
+.ph span{font-size:22px;font-weight:600;color:var(--soft)}
+.ph i{font-style:normal;font-size:30px;font-weight:800;color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chips span{font-size:28px;font-weight:600;padding:10px 22px;border:3px solid currentColor;border-radius:999px}
+.ev{width:380px}
+.ev .yr{display:block;font-size:76px;line-height:1;font-weight:900;font-stretch:82%;letter-spacing:-.02em;margin-bottom:8px}
+.ev p{font-size:29px;line-height:1.3;margin:0}
+.ev.hot .yr{color:var(--yel)}
+.strand{font-size:30px;font-weight:700;white-space:nowrap}
+.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.min .person{height:430px;background:radial-gradient(circle closest-side at 50% 56%,#2B80CB 99.4%,transparent 100%)}
+.min h3{font-size:38px;line-height:1.1;font-weight:800;font-stretch:88%;margin:16px 0 8px}
+.min p{font-size:24px!important;line-height:1.3!important;color:var(--soft);margin:0}
+.gov{position:relative}
+.gov .row{position:relative;height:118px}
+.gov .row span{display:block;font-size:27px;font-weight:600;margin-bottom:10px}
+.gov .bar{position:absolute;bottom:22px;height:44px;background:#fff}
+.gov .bar.now{background:repeating-linear-gradient(90deg,#fff 0 22px,var(--soft) 22px 30px)}
+.gov .axis{position:relative;height:40px;border-top:3px solid rgba(255,255,255,.6)}
+.gov .axis b{position:absolute;top:8px;transform:translateX(-50%);font-size:23px;font-weight:600;color:var(--soft)}
+.pill{position:absolute;width:250px;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:var(--blue);font-size:25px;line-height:1.15;font-weight:700;padding:10px 14px;border-radius:40px}
+.isk{display:flex;align-items:flex-end;gap:36px;height:100%}
+.isk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.isk em{font-style:normal;font-size:30px;font-weight:800;white-space:nowrap;margin-bottom:10px}
+.isk i{display:block;width:100%;background:var(--blue)}
+.isk .lv i{background:var(--yel)}
+.isk span{font-size:24px;font-weight:600;margin-top:12px;white-space:nowrap}
+.film{display:block;background:var(--blue);color:#fff;text-decoration:none;overflow:hidden;cursor:pointer}
+.film video{display:none;position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.film.has video{display:block}
+.film.has .play,.film.has .ft,.film.has .deco,.film.has .yt{display:none}
+.film .yt{position:absolute;inset:0;z-index:1}
+body.edit .film .yt{display:none}
+.film .play{position:absolute;left:50%;top:44%;width:150px;height:150px;transform:translate(-50%,-50%)}
+.film .play svg{width:100%;height:100%;display:block}
+.film:hover .play,.film:focus-visible .play{transform:translate(-50%,-50%) scale(1.06)}
+.film:focus-visible{outline:5px solid var(--yel);outline-offset:6px}
+.film .ft{position:absolute;left:44px;right:44px;bottom:36px;display:flex;flex-direction:column;gap:6px}
+.film .ft b{font-size:44px;line-height:1.05;font-weight:900;font-stretch:84%;letter-spacing:-.015em}
+.film .ft i{font-style:normal;font-size:28px;font-weight:800;color:var(--yel)}
+.panel{background:var(--blue);color:#fff;padding:60px 56px}
+svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.anim .st:not(.seen) .rv{opacity:0;transform:translateY(26px)}
+.anim .rv{transition:opacity .8s ease calc(.35s + var(--d,0s)),transform .8s cubic-bezier(.2,.7,.2,1) calc(.35s + var(--d,0s))}
+.hintstart{left:100px;bottom:34px;font-size:22px!important;color:var(--soft);transition:opacity .5s;margin:0!important}
+body.started .hintstart{opacity:0}
+#bar{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:8px;z-index:5;transition:opacity .4s;max-width:calc(100vw - 32px)}
+body.idle:not(.edit) #bar{opacity:0}
+#bar button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(0,38,84,.82);color:#fff;font:600 15px/1 Archivo,sans-serif;cursor:pointer}
+#bar button:hover{background:rgba(0,38,84,.95)}
+#bar button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+#bar button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#pos{color:#fff;font-size:15px;font-weight:600;padding:0 10px;background:rgba(0,38,84,.82);height:44px;display:flex;align-items:center;border-radius:22px;white-space:nowrap}
+#prog{position:fixed;left:0;bottom:0;height:5px;background:var(--yel);width:0;transition:width .6s;z-index:5}
+#toast{display:none;position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;background:#fff;color:var(--ink);font-size:16px;font-weight:600;padding:12px 20px;border-radius:24px;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{display:block}
+@media (pointer:coarse){#bar button{height:54px;min-width:54px;font-size:17px;padding:0 20px;border-radius:27px}#pos{height:54px;font-size:16px;border-radius:27px}}
+.seats .r{display:grid;grid-template-columns:76px minmax(0,1fr) 96px 52px;align-items:center;gap:12px;height:54px;font-size:26px;font-weight:600}
+.seats i{display:block;height:22px;background:#B9D3EA}
+.seats b{text-align:right;white-space:nowrap;font-weight:600}
+.seats .me{color:var(--blue);font-weight:800}
+.seats .me i{background:var(--blue)}
+.seats .me b{font-weight:800}
+body.textedit #stage{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:auto}
+body.textedit [data-tid]{outline:2px dashed rgba(255,209,0,.85);outline-offset:5px;cursor:text;-webkit-user-select:text;user-select:text}
+body.textedit .l [data-tid]{outline-color:rgba(0,100,176,.6)}
+body.textedit [data-tid]:focus{outline:3px solid var(--yel);background:rgba(255,209,0,.12)}
+body.textedit .l [data-tid]:focus{outline-color:var(--blue)}
+#bar .tx{display:none}
+#bEdit,#bText,#bCopy,#bReset{display:none!important}
+body.textedit #bar .tx{display:inline-block}
+#txtmsg{display:none;position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;background:#fff;color:var(--ink);font-size:16px;font-weight:600;padding:12px 20px;border-radius:24px;max-width:calc(100vw - 32px);text-align:center}
+body.textedit #txtmsg{display:block}
+#dlg{display:none;position:fixed;inset:0;z-index:9;background:rgba(0,30,70,.6);align-items:center;justify-content:center;padding:16px}
+#dlg.on{display:flex}
+#dlg div{background:#fff;color:var(--ink);border-radius:16px;padding:20px;width:min(640px,100%)}
+#dlg p{margin:0 0 10px;font-size:16px;font-weight:600}
+#dlg textarea{width:100%;height:220px;font:14px/1.4 ui-monospace,Menlo,monospace;border:2px solid #C3D8EC;border-radius:10px;padding:10px}
+#dlg button{margin-top:12px;height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--blue);color:#fff;font:600 16px Archivo,sans-serif}
+#editmsg{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:6;background:#fff;color:var(--ink);font-size:16px;font-weight:600;padding:12px 20px;border-radius:24px;max-width:calc(100vw - 32px);text-align:center}
+body.edit #editmsg{display:block}
+#rot{display:none;position:fixed;top:12px;left:12px;right:12px;z-index:6;background:#fff;color:var(--ink);font-size:14px;padding:10px 14px;border-radius:14px;text-align:center}
+@media (orientation:portrait) and (max-width:700px){#rot{display:block}}
+@media (prefers-reduced-motion:reduce){#prog,.hintstart,#bar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="pt"><path d="M-26,-62 L-80,-250 L-53,-232 L-40,-278 L-16,-238 L0,-290 L16,-238 L40,-278 L53,-232 L80,-250 L26,-62Z"/><path d="M0,-84 L0,-226" stroke="var(--pc)" stroke-opacity=".22" stroke-width="7" fill="none"/></g>
+  <g id="cf">
+   <g fill="var(--pa)"><use href="#pt"/><use href="#pt" transform="rotate(36)"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(108)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(252)"/><use href="#pt" transform="rotate(288)"/><use href="#pt" transform="rotate(324)"/></g>
+   <g fill="var(--pb)" transform="rotate(18) scale(.64)"><use href="#pt"/><use href="#pt" transform="rotate(36)"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(108)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(252)"/><use href="#pt" transform="rotate(288)"/><use href="#pt" transform="rotate(324)"/></g>
+   <circle r="76" fill="var(--pc)"/>
+   <g fill="var(--pa)"><circle cx="46" r="10"/><circle cx="32.5" cy="32.5" r="10"/><circle cy="46" r="10"/><circle cx="-32.5" cy="32.5" r="10"/><circle cx="-46" r="10"/><circle cx="-32.5" cy="-32.5" r="10"/><circle cy="-46" r="10"/><circle cx="32.5" cy="-32.5" r="10"/></g>
+   <circle r="18" fill="var(--pb)"/>
+  </g>
+  <g id="bf">
+   <path d="M0,0 C-12,-150 28,-300 0,-430" stroke="var(--fs)" stroke-width="14" stroke-linecap="round" fill="none"/>
+   <path d="M-4,-160 C-80,-180 -138,-240 -152,-292 C-88,-288 -28,-246 -4,-196Z" fill="var(--fs)"/>
+   <path d="M6,-250 C84,-262 140,-318 156,-366 C92,-366 32,-326 8,-288Z" fill="var(--fs)"/>
+   <g transform="translate(0 -470)">
+    <g fill="var(--fp)"><ellipse cy="-64" rx="40" ry="64"/><ellipse cy="-64" rx="40" ry="64" transform="rotate(60)"/><ellipse cy="-64" rx="40" ry="64" transform="rotate(120)"/><ellipse cy="-64" rx="40" ry="64" transform="rotate(180)"/><ellipse cy="-64" rx="40" ry="64" transform="rotate(240)"/><ellipse cy="-64" rx="40" ry="64" transform="rotate(300)"/></g>
+    <g fill="var(--fp2)"><ellipse cy="-56" rx="16" ry="40"/><ellipse cy="-56" rx="16" ry="40" transform="rotate(60)"/><ellipse cy="-56" rx="16" ry="40" transform="rotate(120)"/><ellipse cy="-56" rx="16" ry="40" transform="rotate(180)"/><ellipse cy="-56" rx="16" ry="40" transform="rotate(240)"/><ellipse cy="-56" rx="16" ry="40" transform="rotate(300)"/></g>
+    <circle r="30" fill="var(--fc)"/>
+    <g fill="var(--fp)"><circle cy="-15" r="5"/><circle cx="13" cy="-7.5" r="5"/><circle cx="13" cy="7.5" r="5"/><circle cy="15" r="5"/><circle cx="-13" cy="7.5" r="5"/><circle cx="-13" cy="-7.5" r="5"/></g>
+   </g>
+  </g>
+  <g id="sil"><circle cx="100" cy="74" r="44"/><path d="M14,240 C14,164 56,134 100,134 C144,134 186,164 186,240Z"/></g>
+ </defs>
+</svg>
+
+<div id="stage">
+<div id="world">
+ <svg id="bg" viewBox="0 0 7800 8100" aria-hidden="true">
+  <rect x="-4000" y="-4000" width="15800" height="14900" fill="#0064B0"/>
+  <polygon points="-4000,3010 11800,2880 11800,4230 -4000,4340" fill="#00498A"/>
+  <polygon points="-4000,4340 11800,4230 11800,10900 -4000,10900" fill="#EAF4FC"/>
+  <g id="bgfl"></g>
+ </svg>
+
+ <!-- Start -->
+ <section class="st b" id="s0" style="left:0;top:200px;width:1600px;height:900px">
+  <div style="left:100px;top:285px;width:860px">
+   <p class="lead rv" style="--d:.1s">En presentation om partiet</p>
+   <h1 class="hero rv" style="font-size:156px;margin-top:6px;--d:.2s">Liberalerna</h1>
+   <p class="lead rv" style="margin-top:26px;width:760px;--d:.3s">Idéerna, historien och budskapen</p>
+  </div>
+  <img class="rv" src="img/l-symbol.png" alt="Liberalernas symbol" style="left:1010px;top:170px;height:560px;width:auto;--d:.25s">
+ </section>
+
+ <!-- Partiledare -->
+ <section class="st b" id="s1" style="left:1900px;top:120px;width:1600px;height:900px">
+  <div class="disc" style="left:110px;top:170px;width:640px;height:640px"></div>
+  <div class="slot person has" data-slot="p-simona" style="left:110px;top:40px;width:640px;height:820px;--my:54.88%"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Simona Mohamsson" src="img/simona.png" data-def="img/simona.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div>
+  <div style="left:840px;top:200px;width:680px">
+   <p class="lab rv">Partiledare sedan juni 2025</p>
+   <h2 class="h1 rv" style="--d:.1s">Simona Mohamsson</h2>
+   <ul class="list rv" style="--d:.25s;margin-top:44px">
+    <li>Tog över efter Johan Pehrson</li>
+    <li>Utbildnings- och integrationsminister</li>
+    <li>Ledde partiet i valet 2026</li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- Ministrar -->
+ <section class="st b" id="s2" style="left:3800px;top:260px;width:2000px;height:1125px">
+  <div style="left:100px;top:80px;width:1400px">
+   <p class="lab rv">Ministrar i regeringen</p>
+   <h2 class="h1 rv" style="--d:.1s">Fem liberala ministrar</h2>
+  </div>
+  <div class="mrow" style="left:80px;top:310px;width:1840px">
+   <div class="min rv" style="--d:.15s"><div class="slot person has" data-slot="m-simona"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Simona Mohamsson" src="img/simona.png" data-def="img/simona.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div><h3>Simona Mohamsson</h3><p>Utbildnings- och integrationsminister, partiledare</p></div>
+   <div class="min rv" style="--d:.25s"><div class="slot person has" data-slot="m-britz"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Johan Britz" src="img/britz.png" data-def="img/britz.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div><h3>Johan Britz</h3><p>Arbetsmarknadsminister, sitter i partistyrelsen</p></div>
+   <div class="min rv" style="--d:.35s"><div class="slot person has" data-slot="m-edholm"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Lotta Edholm" src="img/edholm.png" data-def="img/edholm.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div><h3>Lotta Edholm</h3><p>Gymnasie-, högskole- och forskningsminister, andre vice partiordförande</p></div>
+   <div class="min rv" style="--d:.45s"><div class="slot person has" data-slot="m-larsson"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Nina Larsson" src="img/larsson.png" data-def="img/larsson.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div><h3>Nina Larsson</h3><p>Jämställdhets- och arbetslivsminister</p></div>
+   <div class="min rv" style="--d:.55s"><div class="slot person has" data-slot="m-pourmokhtari"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Romina Pourmokhtari" src="img/pourmokhtari.png" data-def="img/pourmokhtari.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div><h3>Romina Pourmokhtari</h3><p>Klimat- och miljöminister</p></div>
+  </div>
+ </section>
+
+ <!-- Historia -->
+ <section class="st b" id="hist" style="left:0;top:1700px;width:4200px;height:1100px">
+  <div style="left:80px;top:70px;width:1300px">
+   <p class="lab rv">Historia</p>
+   <h2 class="h1 rv" style="font-size:80px;--d:.1s">Delats, enats och bytt namn</h2>
+  </div>
+  <svg viewBox="0 0 4200 1100" style="left:0;top:0;width:4200px;height:1100px" aria-hidden="true">
+   <g stroke="rgba(255,255,255,.55)" stroke-width="3">
+    <line x1="120" y1="444" x2="120" y2="590"/><line x1="700" y1="628" x2="700" y2="684"/><line x1="1100" y1="444" x2="1100" y2="572"/>
+    <line x1="1680" y1="628" x2="1680" y2="684"/><line x1="2600" y1="444" x2="2600" y2="572"/><line x1="3220" y1="628" x2="3220" y2="684"/><line x1="3780" y1="444" x2="3780" y2="572"/>
+   </g>
+   <path d="M30,594 C300,590 500,572 700,572 L1720,572 L1720,628 L700,628 C500,628 300,606 30,606Z" fill="#fff"/>
+   <path d="M1660,586 C1910,586 1890,440 2110,440 L2150,440 C2370,440 2350,586 2620,586" stroke="#fff" stroke-width="28" fill="none"/>
+   <path d="M1660,614 C1910,614 1890,760 2110,760 L2150,760 C2370,760 2350,614 2620,614" stroke="#fff" stroke-width="28" fill="none"/>
+   <path d="M2580,572 L4110,572 L4170,600 L4110,628 L2580,628Z" fill="#fff"/>
+   <g fill="var(--blue)" stroke="#fff" stroke-width="8"><circle cx="700" cy="600" r="22"/><circle cx="1100" cy="600" r="22"/><circle cx="2600" cy="600" r="22"/><circle cx="3220" cy="600" r="22"/><circle cx="3780" cy="600" r="22"/></g>
+   <circle cx="1680" cy="600" r="26" fill="#FFD100" stroke="#fff" stroke-width="8"/>
+  </svg>
+  <svg class="rv" viewBox="0 0 300 260" style="left:160px;top:700px;width:300px;height:260px;--d:.25s" aria-hidden="true">
+   <rect x="20" y="130" width="200" height="110" fill="#2B80CB" transform="rotate(-6 120 185)"/>
+   <ellipse cx="120" cy="246" rx="90" ry="9" fill="#004E8C"/>
+   <rect x="62" y="172" width="110" height="72" rx="12" fill="#fff"/><rect x="62" y="226" width="110" height="18" rx="6" fill="#D5E7F6"/>
+   <rect x="88" y="150" width="58" height="26" rx="4" fill="#DCEBF8"/>
+   <path d="M122,168 C150,108 202,48 266,14 C246,70 198,128 132,172Z" fill="#BFDDF6"/>
+   <path d="M126,170 C170,110 214,58 264,18" stroke="#fff" stroke-width="4" fill="none"/>
+  </svg>
+  <svg class="rv" viewBox="0 0 180 220" style="left:1700px;top:860px;width:180px;height:220px;--d:.55s" aria-hidden="true">
+   <ellipse cx="90" cy="206" rx="60" ry="8" fill="#004E8C"/>
+   <path d="M76,20 L104,20 L104,64 C130,78 134,96 134,120 L134,196 C134,202 130,206 124,206 L56,206 C50,206 46,202 46,196 L46,120 C46,96 50,78 76,64Z" fill="#8CC4EE"/>
+   <rect x="56" y="104" width="10" height="90" rx="5" fill="#CDE6FA"/>
+   <rect x="72" y="10" width="36" height="14" rx="4" fill="#fff"/><rect x="52" y="132" width="76" height="44" fill="#fff"/>
+   <circle cx="90" cy="120" r="78" fill="none" stroke="#FFD100" stroke-width="14"/>
+   <line x1="35" y1="65" x2="145" y2="175" stroke="#FFD100" stroke-width="14"/>
+  </svg>
+  <svg class="rv fb" viewBox="-180 -620 360 640" style="left:3820px;top:690px;width:200px;height:356px;--d:.9s" aria-hidden="true"><use href="#bf"/></svg>
+  <div class="ev rv" style="left:100px;top:262px;--d:.2s"><span class="yr">1800-talet</span><p>Grunden läggs i Europas liberala våg</p></div>
+  <div class="ev rv" style="left:680px;top:700px;--d:.3s"><span class="yr">1900</span><p>Liberala samlingspartiet bildas</p></div>
+  <div class="ev rv" style="left:1080px;top:262px;--d:.4s"><span class="yr">1902</span><p>Frisinnade landsföreningen bildas</p></div>
+  <div class="ev hot rv" style="left:1300px;top:700px;width:340px;--d:.5s"><span class="yr">1923</span><p>Strid om alkoholförbud delar liberalerna i två partier</p></div>
+  <p class="strand rv" style="left:1930px;top:366px;--d:.6s">Frisinnade folkpartiet</p>
+  <p class="strand rv" style="left:1930px;top:798px;--d:.6s">Sveriges liberala parti</p>
+  <div class="ev rv" style="left:2580px;top:262px;--d:.7s"><span class="yr">1934</span><p>Partierna enas igen som Folkpartiet</p></div>
+  <div class="ev rv" style="left:3200px;top:700px;--d:.8s"><span class="yr">1990</span><p>Byter namn till Folkpartiet liberalerna</p></div>
+  <div class="ev rv" style="left:3760px;top:262px;width:400px;--d:.9s"><span class="yr">2015</span><p>Blir Liberalerna</p></div>
+ </section>
+
+ <!-- Regeringar -->
+ <section class="st b" id="s4" style="left:4600px;top:1800px;width:1600px;height:900px">
+  <div style="left:100px;top:90px;width:1400px">
+   <p class="lab rv">Makt och inflytande</p>
+   <h2 class="h1 rv" style="--d:.1s">Storhetstid, regeringsmakt och Tidö</h2>
+  </div>
+  <ul class="list rv" style="left:100px;top:380px;width:560px;--d:.2s">
+   <li>Näst största parti i flera val, efter Socialdemokraterna</li>
+   <li>Toppen 1952: <b style="color:var(--yel)">24,4 %</b>. Nedgång efter extravalet 1958</li>
+  </ul>
+  <svg class="rv" viewBox="0 0 540 300" style="left:100px;top:630px;width:450px;height:250px;--d:.35s" aria-hidden="true">
+   <rect x="0" y="282" width="540" height="12" fill="#004E8C"/>
+   <rect x="20" y="266" width="500" height="16" fill="#C4DDF3"/><rect x="34" y="252" width="472" height="16" fill="#DCEBF8"/><rect x="46" y="238" width="448" height="16" fill="#fff"/>
+   <g fill="#fff"><rect x="70" y="140" width="30" height="98"/><rect x="132" y="140" width="30" height="98"/><rect x="194" y="140" width="30" height="98"/><rect x="256" y="140" width="30" height="98"/><rect x="318" y="140" width="30" height="98"/><rect x="380" y="140" width="30" height="98"/><rect x="442" y="140" width="30" height="98"/></g>
+   <g fill="#C4DDF3"><rect x="90" y="140" width="10" height="98"/><rect x="152" y="140" width="10" height="98"/><rect x="214" y="140" width="10" height="98"/><rect x="276" y="140" width="10" height="98"/><rect x="338" y="140" width="10" height="98"/><rect x="400" y="140" width="10" height="98"/><rect x="462" y="140" width="10" height="98"/></g>
+   <rect x="50" y="122" width="440" height="20" fill="#fff"/><rect x="50" y="138" width="440" height="6" fill="#C4DDF3"/>
+   <polygon points="50,122 270,60 490,122" fill="#fff"/><polygon points="96,114 270,72 444,114" fill="#DCEBF8"/>
+   <line x1="270" y1="62" x2="270" y2="6" stroke="#fff" stroke-width="5"/>
+   <rect x="272" y="6" width="56" height="34" fill="#FFD100"/><rect x="288" y="6" width="9" height="34" fill="#0064B0"/><rect x="272" y="19" width="56" height="8" fill="#0064B0"/>
+  </svg>
+  <div class="gov rv" style="left:740px;top:370px;width:760px;--d:.3s">
+   <div class="row"><span>Regeringen Bildt, 1991–1994</span><i class="bar" style="left:2.78%;width:8.33%"></i></div>
+   <div class="row"><span>Alliansen med Reinfeldt, 2006–2014</span><i class="bar" style="left:44.44%;width:22.22%"></i></div>
+   <div class="row"><span>Regeringen Kristersson med stöd av SD, 2022–</span><i class="bar now" style="left:88.89%;width:11.11%"></i></div>
+   <div class="axis"><b style="left:0">1990</b><b style="left:27.78%">2000</b><b style="left:55.56%">2010</b><b style="left:83.33%">2020</b></div>
+  </div>
+  <p class="small rv" style="left:740px;top:790px;width:760px;--d:.4s">Tidöavtalet gav regeringsmakt, men också tapp i opinionen och en mer konservativ politik: stramare migration och starkare nationalism.</p>
+ </section>
+
+ <!-- Ideologi -->
+ <section class="st b" id="s5" style="left:4600px;top:3100px;width:1600px;height:900px">
+  <svg class="rv" viewBox="0 0 340 260" style="left:1180px;top:60px;width:340px;height:260px;--d:.3s" aria-hidden="true">
+   <ellipse cx="105" cy="248" rx="96" ry="8" fill="#003468"/>
+   <rect x="18" y="222" width="174" height="20" rx="6" fill="#DCEBF8"/>
+   <g stroke="#fff" stroke-width="5" fill="none"><path d="M30,222 L30,96 C30,40 180,40 180,96 L180,222"/><line x1="55" y1="222" x2="55" y2="70"/><line x1="80" y1="222" x2="80" y2="57"/><line x1="105" y1="222" x2="105" y2="54"/><line x1="130" y1="222" x2="130" y2="57"/><line x1="155" y1="222" x2="155" y2="70"/><circle cx="105" cy="38" r="12"/><path d="M180,120 L236,96 L236,196 L180,214Z" stroke-width="4"/><line x1="208" y1="108" x2="208" y2="205" stroke-width="4"/></g>
+   <path d="M228,94 L196,106 L222,80Z" fill="#DCEBF8"/>
+   <ellipse cx="262" cy="74" rx="40" ry="22" transform="rotate(-24 262 74)" fill="#fff"/>
+   <circle cx="298" cy="50" r="16" fill="#fff"/><polygon points="312,44 332,47 312,55" fill="#FFD100"/><circle cx="302" cy="46" r="3.5" fill="#0A2647"/>
+   <path d="M250,70 L282,8 L288,64Z" fill="#BFDDF6"/>
+  </svg>
+  <div style="left:100px;top:70px;width:1040px">
+   <p class="lab rv">Ideologi och värderingar</p>
+   <h2 class="h1 rv" style="--d:.1s">Socialliberalism med friheten först</h2>
+  </div>
+  <div style="left:100px;top:345px;width:1400px">
+   <p class="rv" style="font-size:50px;line-height:1.15;font-weight:700;margin-bottom:12px;--d:.2s">”Vi kämpar för varje människas frihet att forma sitt eget liv.”</p>
+   <p class="small rv" style="--d:.25s">Liberalerna på sin hemsida. Ett socialliberalt parti med feministiska inslag, men som alla riksdagspartier inte helt renodlat.</p>
+  </div>
+  <div class="rv" style="left:100px;top:565px;width:1400px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;--d:.35s">
+   <p class="rule" style="font-size:34px;font-weight:700">En starkare stat</p>
+   <p class="rule" style="font-size:34px;font-weight:700">Ett folk som tar ansvar</p>
+   <p class="rule" style="font-size:34px;font-weight:700">En skola som fostrar</p>
+  </div>
+  <p class="small rv" style="left:100px;top:668px;width:1400px;--d:.4s">Tillsammans ska de ge varje individ möjlighet att bidra till landets, och sin egen, framgång. Den som förlorar jobbet ska kunna studsa tillbaka med statens hjälp, men inte bli beroende i längden.</p>
+  <div style="left:100px;top:780px;width:1400px;display:flex;align-items:center;gap:26px;flex-wrap:wrap" class="rv">
+   <p style="margin:0;font-weight:700">Borgerligt, inte socialistiskt:</p>
+   <div class="chips"><span>egen äganderätt</span><span>individuellt ansvar</span><span>företagens frihet</span></div>
+  </div>
+ </section>
+
+ <!-- Skolan -->
+ <section class="st b" id="s6" style="left:2800px;top:3200px;width:1600px;height:900px">
+  <svg viewBox="0 0 560 660" style="left:70px;top:130px;width:560px;height:660px" aria-hidden="true">
+   <rect x="20" y="628" width="520" height="16" fill="#003A70"/>
+   <g><rect x="40" y="530" width="480" height="98" rx="6" fill="#fff"/><rect x="40" y="606" width="480" height="22" fill="#D5E7F6"/><rect x="82" y="530" width="10" height="98" fill="#0064B0"/><rect x="468" y="530" width="10" height="98" fill="#0064B0"/></g>
+   <g><rect x="76" y="438" width="430" height="92" rx="6" fill="#FFD100"/><rect x="76" y="510" width="430" height="20" fill="#E3B800"/><rect x="116" y="438" width="10" height="92" fill="#0A2647" opacity=".35"/><rect x="456" y="438" width="10" height="92" fill="#0A2647" opacity=".35"/></g>
+   <g><rect x="30" y="352" width="470" height="86" rx="6" fill="#8CC4EE"/><rect x="30" y="418" width="470" height="20" fill="#6FAEDF"/><rect x="72" y="352" width="10" height="86" fill="#fff"/></g>
+   <g><rect x="96" y="268" width="396" height="84" rx="6" fill="#fff"/><rect x="96" y="332" width="396" height="20" fill="#D5E7F6"/><rect x="136" y="268" width="10" height="84" fill="#0064B0"/><rect x="442" y="268" width="10" height="84" fill="#0064B0"/></g>
+   <path d="M282,262 C222,226 150,224 90,244 L90,140 C150,120 222,122 282,158Z" fill="#fff"/>
+   <path d="M282,262 C342,226 414,224 474,244 L474,140 C414,120 342,122 282,158Z" fill="#EEF6FD"/>
+   <g stroke="#8CC4EE" stroke-width="4"><path d="M120,168 C170,156 220,158 260,176"/><path d="M120,196 C170,184 220,186 260,204"/><path d="M304,176 C344,158 394,156 444,168"/><path d="M304,204 C344,186 394,184 444,196"/></g>
+  </svg>
+  <div style="left:700px;top:120px;width:820px">
+   <p class="lab rv">Utbildning</p>
+   <h2 class="h1 rv" style="--d:.1s">Skolan är kärnan i politiken</h2>
+   <p class="rv" style="margin-top:30px;--d:.2s">Liberalerna trycker hårt på en bra och genomgående utbildning. Enligt partiet är det i skolan som</p>
+   <div class="rv" style="--d:.35s;margin-top:20px">
+    <p class="h3" style="margin-bottom:14px">drömmar föds,</p>
+    <p class="h3" style="margin-bottom:14px">gemenskap skapas</p>
+    <p class="h3">och grunden till ett eget liv läggs.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- Ekonomi -->
+ <section class="st b" id="s7" style="left:1000px;top:3150px;width:1600px;height:900px">
+  <div style="left:100px;top:70px;width:1400px">
+   <p class="lab rv">Välfärd och ekonomi</p>
+   <h2 class="h1 rv" style="--d:.1s">Ett skyddsnät, och företag som får växa</h2>
+  </div>
+  <div style="left:100px;top:330px;width:620px">
+   <p class="rv" style="--d:.2s">Välfärden ska vara ett skyddsnät: den som ramlar ska kunna komma på fötter igen, men inte på bekostnad av andras hårda arbete.</p>
+   <p class="rv" style="--d:.3s">Till skillnad från de mer socialistiska partierna vill L sänka skatten för företagen. Enligt partiet tar dagens system mer från företagen än det ger, och det bromsar tillväxt och BNP.</p>
+  </div>
+  <svg id="coins" class="rv" viewBox="0 0 320 150" style="left:1200px;top:70px;width:320px;height:150px;--d:.3s" aria-hidden="true"></svg>
+  <div class="rv" style="left:780px;top:250px;width:760px;height:620px;--d:.4s">
+   <svg viewBox="0 0 760 620" style="position:absolute;inset:0;width:760px;height:620px" aria-hidden="true">
+    <circle cx="380" cy="320" r="230" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="5"/>
+    <g fill="#FFD100"><polygon points="-14,-16 16,0 -14,16" transform="rotate(36 380 320) translate(380 90)"/><polygon points="-14,-16 16,0 -14,16" transform="rotate(108 380 320) translate(380 90)"/><polygon points="-14,-16 16,0 -14,16" transform="rotate(180 380 320) translate(380 90)"/><polygon points="-14,-16 16,0 -14,16" transform="rotate(252 380 320) translate(380 90)"/><polygon points="-14,-16 16,0 -14,16" transform="rotate(324 380 320) translate(380 90)"/></g>
+    <text x="380" y="336" text-anchor="middle" font-size="48" font-weight="800" fill="#fff">Tillväxt</text>
+   </svg>
+   <span class="pill" style="left:255px;top:52px">Lägre skatt för företag</span>
+   <span class="pill" style="left:474px;top:211px">Mer investeringar</span>
+   <span class="pill" style="left:390px;top:468px">Fler anställda</span>
+   <span class="pill" style="left:120px;top:468px">Fler med kapital</span>
+   <span class="pill" style="left:36px;top:211px">Nya företag</span>
+  </div>
+ </section>
+
+ <!-- Arbete och värderingar -->
+ <section class="st l" id="s8" style="left:0;top:4500px;width:1600px;height:900px">
+  <div style="left:100px;top:90px;width:700px">
+   <p class="lab rv">Arbete</p>
+   <h2 class="h1 rv" style="--d:.1s">Det ska löna sig att prestera</h2>
+   <ul class="list rv" style="margin-top:36px;--d:.2s">
+    <li>Den som arbetar ska få ta del av vinsten: prestationsprincipen</li>
+    <li>Stärk arbetslinjen och minska bidragsberoendet</li>
+    <li>Den som hamnat i kris ska kunna studsa tillbaka med statens hjälp</li>
+   </ul>
+   <p class="rv" style="margin-top:14px;font-size:27px;--d:.3s">Att utnyttja ett system som byggts för att alla ska lyckas är varken hållbart eller etiskt rätt.</p>
+  </div>
+  <div class="panel rv" style="left:880px;top:90px;width:640px;height:720px;--d:.35s">
+   <p class="lab">Konservativa eller liberala?</p>
+   <p class="h3">Inte konservativa, trots Tidö</p>
+   <p style="font-size:26px">Konservativa vill bevara det som varit för stabilitetens skull. Liberalerna menar att förändring kan ge ökad stabilitet.</p>
+   <p style="font-size:26px">HBTQ+ och jämställdhet står i centrum (liberal feminism), något konservativa partier sällan fokuserar på.</p>
+  </div>
+  <svg class="rv" viewBox="0 0 240 170" style="left:940px;top:660px;width:200px;height:142px;--d:.5s" aria-hidden="true">
+   <rect x="8" y="4" width="8" height="166" fill="#fff"/>
+   <path d="M16,14 C80,0 150,28 226,14 L226,31 C150,45 80,17 16,31Z" fill="#E40303"/>
+   <path d="M16,31 C80,17 150,45 226,31 L226,48 C150,62 80,34 16,48Z" fill="#FF8C00"/>
+   <path d="M16,48 C80,34 150,62 226,48 L226,65 C150,79 80,51 16,65Z" fill="#FFED00"/>
+   <path d="M16,65 C80,51 150,79 226,65 L226,82 C150,96 80,68 16,82Z" fill="#008026"/>
+   <path d="M16,82 C80,68 150,96 226,82 L226,99 C150,113 80,85 16,99Z" fill="#24408E"/>
+   <path d="M16,99 C80,85 150,113 226,99 L226,116 C150,130 80,102 16,116Z" fill="#732982"/>
+  </svg>
+  <svg class="rv" viewBox="0 0 240 170" style="left:1220px;top:660px;width:200px;height:142px;--d:.6s" aria-hidden="true">
+   <rect x="80" y="152" width="80" height="14" rx="4" fill="#fff"/><rect x="116" y="30" width="8" height="124" fill="#fff"/>
+   <rect x="30" y="40" width="180" height="7" fill="#fff"/><circle cx="120" cy="26" r="10" fill="#FFD100"/>
+   <g stroke="#DCEBF8" stroke-width="3"><line x1="40" y1="47" x2="14" y2="110"/><line x1="40" y1="47" x2="66" y2="110"/><line x1="200" y1="47" x2="174" y2="110"/><line x1="200" y1="47" x2="226" y2="110"/></g>
+   <path d="M8,110 L72,110 C66,134 14,134 8,110Z" fill="#fff"/><path d="M168,110 L232,110 C226,134 174,134 168,110Z" fill="#fff"/>
+  </svg>
+ </section>
+
+ <!-- Fyra budskap -->
+ <section class="st l" id="s9" style="left:1900px;top:4550px;width:1600px;height:900px">
+  <div style="left:100px;top:70px;width:1400px">
+   <p class="lab rv">Budskap och kommunikation</p>
+   <h2 class="hero rv" style="font-size:170px;color:var(--blue);--d:.1s">Fyra budskap</h2>
+  </div>
+  <p class="rv" style="left:100px;top:300px;width:1400px;font-size:27px;--d:.15s">Frihet, ansvar och möjligheter, där prestation lönar sig men omtanken finns kvar. Därför når budskapen brett: entreprenörer, unga vuxna, föräldrar och pensionärer.</p>
+  <svg class="rv" viewBox="0 0 170 110" style="left:100px;top:400px;width:170px;height:110px;--d:.2s" aria-hidden="true">
+   <path d="M80,96 C56,82 30,80 8,88 L8,22 C30,14 56,16 80,30Z" fill="#0064B0"/><path d="M80,96 C104,82 130,80 152,88 L152,22 C130,14 104,16 80,30Z" fill="#2B80CB"/>
+   <g transform="rotate(-35 116 50)"><rect x="72" y="42" width="80" height="16" fill="#FFD100"/><polygon points="152,42 168,50 152,58" fill="#0A2647"/><rect x="62" y="42" width="12" height="16" fill="#8CC4EE"/></g>
+  </svg>
+  <svg class="rv" viewBox="0 0 170 110" style="left:450px;top:400px;width:170px;height:110px;--d:.25s" aria-hidden="true">
+   <rect x="10" y="70" width="30" height="34" fill="#0064B0"/><rect x="50" y="48" width="30" height="56" fill="#0064B0"/><rect x="90" y="22" width="30" height="82" fill="#0064B0"/>
+   <line x1="0" y1="105" x2="130" y2="105" stroke="#0A2647" stroke-width="3"/>
+   <circle cx="146" cy="30" r="20" fill="#FFD100"/><circle cx="146" cy="30" r="11" fill="#FFE45C"/>
+  </svg>
+  <svg class="rv" viewBox="0 0 170 110" style="left:800px;top:400px;width:170px;height:110px;--d:.3s" aria-hidden="true">
+   <rect x="6" y="20" width="150" height="66" rx="14" fill="#0064B0"/><rect x="6" y="62" width="150" height="6" fill="#FFD100"/>
+   <g fill="#BFDDF6"><rect x="16" y="30" width="26" height="22" rx="3"/><rect x="48" y="30" width="26" height="22" rx="3"/><rect x="80" y="30" width="26" height="22" rx="3"/><rect x="114" y="30" width="32" height="26" rx="4"/></g>
+   <circle cx="42" cy="88" r="12" fill="#0A2647"/><circle cx="42" cy="88" r="4" fill="#fff"/><circle cx="124" cy="88" r="12" fill="#0A2647"/><circle cx="124" cy="88" r="4" fill="#fff"/>
+  </svg>
+  <svg class="rv" viewBox="0 0 170 110" style="left:1150px;top:400px;width:170px;height:110px;--d:.35s" aria-hidden="true">
+   <rect x="40" y="4" width="62" height="102" rx="12" fill="#0A2647"/><rect x="46" y="14" width="50" height="80" rx="4" fill="#8CC4EE"/>
+   <circle cx="122" cy="32" r="28" fill="#FFD100"/><text x="122" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#0A2647">15</text>
+  </svg>
+  <div class="rv" style="left:100px;top:530px;width:1400px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;--d:.25s">
+   <div class="rule" style="border-color:var(--blue)"><p class="h3" style="font-size:42px">Skolan först!</p><p style="font-size:26px">Riktat främst till föräldrar</p></div>
+   <div class="rule" style="border-color:var(--blue)"><p class="h3" style="font-size:42px">Starkare ekonomi!</p><p style="font-size:26px">Entreprenörer, även arbetslösa</p></div>
+   <div class="rule" style="border-color:var(--blue)"><p class="h3" style="font-size:42px">En enklare vardag!</p><p style="font-size:26px">Riktat till föräldrar</p></div>
+   <div class="rule" style="border-color:var(--blue)"><p class="h3" style="font-size:42px">15-årsgräns på sociala medier</p><p style="font-size:26px">Skärmar, läsning och hälsa</p></div>
+  </div>
+  <p class="rv" style="left:100px;top:820px;width:1400px;font-size:26px;--d:.4s">Budskapen bär valparollen ”För din frihet”.</p>
+ </section>
+
+
+ <!-- Skolan först -->
+ <section class="st l" id="s10" style="left:3800px;top:4500px;width:1800px;height:1012px">
+  <div style="left:100px;top:70px;width:1600px">
+   <p class="lab rv">Budskap 1</p>
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Skolan först!</h2>
+  </div>
+  <div class="slot poster has rv" data-slot="a-studiero" style="left:100px;top:270px;width:450px;height:630px;--d:.2s"><div class="ph"><span>Valaffisch</span><b>Mer studiero i skolan.</b><i>För din frihet.</i></div><img alt="Valaffisch: Mer studiero i skolan" src="img/affisch-studiero.webp" data-def="img/affisch-studiero.webp"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Lägg till affisch</span></div>
+  <div class="slot poster has rv" data-slot="a-bocker" style="left:580px;top:270px;width:450px;height:630px;--d:.3s"><div class="ph"><span>Valaffisch</span><b>Fler böcker i skolan.</b><i>För din frihet.</i></div><img alt="Valaffisch: Fler böcker i skolan" src="img/affisch-bocker.webp" data-def="img/affisch-bocker.webp"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Lägg till affisch</span></div>
+  <div style="left:1080px;top:270px;width:620px">
+   <p class="lab rv" style="--d:.35s">Analys</p>
+   <p class="rv" style="--d:.4s">Budskapet är tydligt: en fungerande och kontrollerad skolgång ger människan möjlighet till frihet senare i livet.</p>
+   <p class="lab rv" style="margin-top:26px;--d:.5s">Målgrupp</p>
+   <p class="rv" style="--d:.55s">Främst föräldrar, möjligen även konservativa unga vuxna.</p>
+   <p class="lab rv" style="margin-top:26px;--d:.6s">Politiken</p>
+   <ul class="list rv" style="--d:.65s">
+    <li style="font-size:26px;margin-bottom:10px">Förstatliga skolan</li>
+    <li style="font-size:26px;margin-bottom:10px">Mindre klasser, max 20 elever</li>
+    <li style="font-size:26px;margin-bottom:10px">Lika skolpeng i alla kommuner, så att alla får samma startpunkt</li>
+    <li style="font-size:26px;margin-bottom:10px">Inga vinstdrivande aktiebolag i skolan</li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- Valfilmen -->
+ <section class="st l" id="sV" style="left:0;top:5800px;width:1600px;height:900px">
+  <div style="left:100px;top:70px;width:1400px">
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Valfilmen</h2>
+  </div>
+  <div class="film slot has rv" data-slot="v-valfilm" style="left:100px;top:250px;width:880px;height:495px;--d:.2s">
+   <img class="deco" src="img/l-symbol.png" alt="" style="position:absolute;left:44px;top:40px;height:96px;width:auto">
+   <span class="play"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#FFD100"/><polygon points="40,30 72,50 40,70" fill="#0A2647"/></svg></span>
+   <span class="ft"><b>Studiero och max 20 elever i klassen</b><i>För din frihet</i></span>
+   <video playsinline controls preload="metadata" src="img/valfilm.mp4" data-def="img/valfilm.mp4" aria-label="Liberalernas valfilm 2026"></video>
+   <a class="yt" href="https://www.youtube.com/watch?v=ZpOGdDw3ZTY" target="_blank" rel="noopener" aria-label="Öppna valfilmen på YouTube"></a>
+   <button class="rm" aria-label="Ta bort videofilen">×</button><span class="hint">Välj videofil</span>
+  </div>
+  <div style="left:1040px;top:250px;width:460px">
+   <p class="lab rv" style="--d:.3s">Liberalernas valfilm 2026</p>
+   <p class="rv" style="--d:.35s">Första budskapet, Skolan först!, i rörlig bild: studiero i skolan och högst 20 elever i klassen.</p>
+  </div>
+ </section>
+
+ <!-- Starkare ekonomi -->
+ <section class="st l" id="s11" style="left:5900px;top:4500px;width:1800px;height:1012px">
+  <div style="left:100px;top:70px;width:1600px">
+   <p class="lab rv">Budskap 2</p>
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Starkare ekonomi!</h2>
+  </div>
+  <div style="left:100px;top:270px;width:660px">
+   <ul class="list rv" style="--d:.2s">
+    <li style="font-size:27px;margin-bottom:12px">Marknadsekonomi med mindre statlig inblandning</li>
+    <li style="font-size:27px;margin-bottom:12px">Lättare att starta och driva företag</li>
+    <li style="font-size:27px;margin-bottom:12px">Införa euron: enklare handel utan extra kostnader och fler utländska investerare</li>
+    <li style="font-size:27px;margin-bottom:12px">Bred skattereform: halvera den statliga inkomstskatten</li>
+   </ul>
+   <p class="lab rv" style="margin-top:22px;--d:.3s">Målgrupp</p>
+   <p class="rv" style="font-size:27px;--d:.35s">Unga och äldre entreprenörer, även arbetslösa. Tillväxt lockar en bred publik.</p>
+   <p class="lab rv" style="margin-top:22px;--d:.4s">Analys</p>
+   <p class="rv" style="font-size:27px;--d:.45s">Fria företag ger tillväxt, självständighet och fler jobb. Det följer prestationsprincipen.</p>
+  </div>
+  <div class="rv" style="left:830px;top:270px;width:500px;height:640px;--d:.4s">
+   <p style="font-weight:700;margin-bottom:6px">Skattefritt sparande på ISK</p>
+   <div class="isk" style="height:560px">
+    <div><em>150 000</em><i style="height:126px"></i><span>2025</span></div>
+    <div><em>300 000</em><i style="height:252px"></i><span>2026</span></div>
+    <div class="lv"><em>500 000 kr</em><i style="height:420px"></i><span>L vill</span></div>
+   </div>
+  </div>
+  <div class="slot poster has rv" data-slot="a-ekonomi" style="left:1390px;top:270px;width:343px;height:480px;--d:.5s"><div class="ph"><span>Valaffisch</span><b style="font-size:46px">Starkare ekonomi.</b><i style="font-size:26px">För din frihet.</i></div><img alt="Valaffisch om ekonomi" src="img/affisch-ekonomi.webp" data-def="img/affisch-ekonomi.webp"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Lägg till affisch</span></div>
+ </section>
+
+ <!-- Enklare vardag -->
+ <section class="st l" id="s12" style="left:6000px;top:5800px;width:1800px;height:1012px">
+  <div style="left:100px;top:70px;width:1400px">
+   <p class="lab rv">Budskap 3</p>
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">En enklare vardag!</h2>
+  </div>
+  <div class="slot poster has rv" data-slot="a-rut" style="left:100px;top:270px;width:455px;height:560px;--d:.2s"><div class="ph"><span>Valaffisch</span><b>Småbarns-RUT</b><i>För mer tid åt det viktiga.</i></div><img alt="Valaffisch: Småbarns-RUT. För mer tid åt det viktiga." src="img/rut.jpg" data-def="img/rut.jpg"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt affisch</span></div>
+  <div style="left:1040px;top:270px;width:660px">
+   <p class="h3 rv" style="font-size:38px;margin-bottom:8px;--d:.3s">Fritidskort i kollektivtrafiken</p>
+   <p class="rv" style="font-size:26px;--d:.35s">Barn och unga kan röra sig fritt, upptäcka samhället och se problem i dagsljus, och med frihet också lösa dem.</p>
+   <p class="h3 rv" style="font-size:38px;margin:20px 0 8px;--d:.45s">Ett jämställt livspussel</p>
+   <p class="rv" style="font-size:26px;--d:.5s">I dag är det ofta kvinnor som får livspusslet att gå ihop. Kvinnor och män ska ha samma villkor, och familj och jobb ska gå att kombinera. Det är frihet.</p>
+   <p class="lab rv" style="margin-top:20px;--d:.55s">Målgrupp</p>
+   <p class="rv" style="font-size:26px;--d:.6s">Alla föräldrar. Budskapet spelar på känslor genom att måla upp en sårbar situation.</p>
+  </div>
+  <div class="slot poster has rv" data-slot="a-vardag" style="left:595px;top:270px;width:400px;height:560px;--d:.3s"><div class="ph"><span>Valaffisch</span><b style="font-size:44px">En enklare vardag.</b><i style="font-size:25px">För din frihet.</i></div><img alt="Valaffisch om vardagen" src="img/affisch-vardag.webp" data-def="img/affisch-vardag.webp"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Lägg till affisch</span></div>
+ </section>
+
+ <!-- Sociala medier -->
+ <section class="st l" id="sS" style="left:6000px;top:7000px;width:1600px;height:900px">
+  <div style="left:100px;top:70px;width:1400px">
+   <p class="lab rv">Budskap 4</p>
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">15-årsgräns på sociala medier</h2>
+  </div>
+  <svg class="rv" viewBox="0 0 460 560" style="left:90px;top:250px;width:460px;height:560px;--d:.2s" aria-hidden="true">
+   <ellipse cx="230" cy="548" rx="200" ry="10" fill="#C9DDF0"/>
+   <g><rect x="250" y="440" width="190" height="40" rx="5" fill="#FFD100"/><rect x="250" y="468" width="190" height="12" fill="#E3B800"/><rect x="262" y="400" width="170" height="40" rx="5" fill="#8CC4EE"/><rect x="262" y="428" width="170" height="12" fill="#6FAEDF"/><rect x="244" y="480" width="200" height="60" rx="5" fill="#0064B0"/><rect x="244" y="526" width="200" height="14" fill="#00498A"/></g>
+   <rect x="60" y="40" width="230" height="460" rx="36" fill="#0A2647"/>
+   <rect x="76" y="80" width="198" height="380" rx="10" fill="#8CC4EE"/>
+   <g fill="#fff" opacity=".85"><rect x="96" y="104" width="46" height="46" rx="12"/><rect x="152" y="104" width="46" height="46" rx="12"/><rect x="208" y="104" width="46" height="46" rx="12"/><rect x="96" y="164" width="46" height="46" rx="12"/><rect x="152" y="164" width="46" height="46" rx="12"/><rect x="208" y="164" width="46" height="46" rx="12"/><rect x="96" y="224" width="46" height="46" rx="12"/><rect x="152" y="224" width="46" height="46" rx="12"/><rect x="208" y="224" width="46" height="46" rx="12"/></g>
+   <rect x="140" y="316" width="70" height="56" rx="8" fill="#0064B0"/><path d="M152,318 L152,298 C152,276 198,276 198,298 L198,318" stroke="#0064B0" stroke-width="10" fill="none"/>
+   <rect x="148" y="54" width="54" height="10" rx="5" fill="#26476E"/>
+   <circle cx="300" cy="90" r="78" fill="#FFD100"/><text x="300" y="118" text-anchor="middle" font-size="84" font-weight="900" fill="#0A2647">15</text>
+  </svg>
+  <div style="left:640px;top:260px;width:880px">
+   <p class="lab rv" style="--d:.3s">Därför vill Liberalerna</p>
+   <ul class="list rv" style="--d:.35s">
+    <li style="font-size:28px">Var fjärde 15-åring kan inte läsa ordentligt, enligt L, bland annat för att skärmar och lyssnad läsning tar över.</li>
+    <li style="font-size:28px">Mer läroböcker: man lär sig läsa, skriva och räkna bäst analogt.</li>
+    <li style="font-size:28px">Förbjud sociala medier under 15 år. Det är lätt att bli beroende, med mindre rörelse, sämre koncentration och sömn och mindre tid för läxor som följd.</li>
+    <li style="font-size:28px">Mobilen kan också skapa konflikter i och utanför skolan.</li>
+   </ul>
+  </div>
+ </section>
+
+ <!-- Valet 2026 -->
+ <section class="st l" id="s13" style="left:3900px;top:5800px;width:1600px;height:900px">
+  <div style="left:100px;top:70px;width:1400px">
+   <p class="lab rv">Tillägg: läget efter valet</p>
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Valet 2026: tillbaka över spärren</h2>
+  </div>
+  <svg class="rv" viewBox="0 0 760 560" style="left:70px;top:280px;width:760px;height:560px;--d:.2s" aria-label="Liberalernas stöd i mätningar 2026 och valresultatet">
+   <g font-size="22" fill="#4A6584" text-anchor="end"><text x="48" y="447">0 %</text><text x="48" y="333">2 %</text><text x="48" y="218">4 %</text><text x="48" y="104">6 %</text></g>
+   <line x1="60" y1="440" x2="730" y2="440" stroke="#0A2647" stroke-width="3"/>
+   <line x1="60" y1="211" x2="730" y2="211" stroke="#0A2647" stroke-width="3" stroke-dasharray="12 10"/>
+   <text x="72" y="199" font-size="22" font-weight="700" fill="#0A2647">Riksdagsspärren 4 %</text>
+   <polyline points="110,337 260,297 410,331 560,109 680,137" fill="none" stroke="#0064B0" stroke-width="6" stroke-linejoin="round"/>
+   <g fill="#0064B0"><circle cx="110" cy="337" r="11"/><circle cx="260" cy="297" r="11"/><circle cx="410" cy="331" r="11"/><circle cx="560" cy="109" r="11"/></g>
+   <circle cx="680" cy="137" r="22" fill="#FFD100" stroke="#0064B0" stroke-width="6"/>
+   <g font-size="26" font-weight="700" fill="#0A2647" text-anchor="middle"><text x="110" y="378">1,8</text><text x="260" y="278">2,5</text><text x="410" y="372">1,9</text><text x="545" y="88">5,8</text><text x="690" y="96" font-size="34">5,3 %</text></g>
+   <g font-size="21" fill="#4A6584" text-anchor="middle"><text x="110" y="476">Verian jan</text><text x="260" y="476">SCB maj</text><text x="410" y="476">Novus aug</text><text x="560" y="476">Novus sep</text><text x="680" y="476" font-weight="700" fill="#0A2647">Valet</text></g>
+  </svg>
+  <ul class="list rv" style="left:900px;top:280px;width:620px;--d:.3s">
+   <li style="font-size:28px">5,3 % och 19 mandat (2022: 4,6 % och 16)</li>
+   <li style="font-size:28px">I mars presenterades ”Sverigelöftet”: L släppte sitt nej till SD i en regering</li>
+   <li style="font-size:28px">Oppositionen fick 176 mandat, Tidöpartierna 173</li>
+   <li style="font-size:28px">Ingen ny regering än: M, KD och L sitter kvar som övergångsregering</li>
+  </ul>
+  <p class="small rv" style="left:900px;top:790px;width:620px;--d:.4s">Källor: Valmyndigheten via TT, SVT, Sveriges Radio, riksdagen.se. Läget 25 november 2026.</p>
+ </section>
+
+ <!-- Riksdagen -->
+ <section class="st l" id="sR" style="left:3900px;top:7000px;width:1600px;height:900px">
+  <div style="left:100px;top:70px;width:1400px">
+   <p class="lab rv">Riksdagen efter valet 2026</p>
+   <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">19 av 349 platser</h2>
+  </div>
+  <svg id="hemi" class="rv" viewBox="0 0 900 470" style="left:70px;top:290px;width:900px;height:470px;--d:.2s" role="img" aria-label="Riksdagens 349 platser där Liberalernas 19 är markerade"></svg>
+  <p class="small rv" style="left:100px;top:780px;width:860px;--d:.3s">Varje prick är en plats. Ordning från vänster: V, S, MP, C, L, KD, M, SD.</p>
+  <div class="seats rv" style="left:1040px;top:290px;width:480px;--d:.3s">
+   <div class="r"><span>S</span><i style="width:100%"></i><b>28,0 %</b><b>99</b></div>
+   <div class="r"><span>M</span><i style="width:70.7%"></i><b>19,8 %</b><b>70</b></div>
+   <div class="r"><span>SD</span><i style="width:62.5%"></i><b>17,5 %</b><b>62</b></div>
+   <div class="r"><span>V</span><i style="width:30%"></i><b>8,4 %</b><b>30</b></div>
+   <div class="r"><span>C</span><i style="width:25%"></i><b>7,0 %</b><b>25</b></div>
+   <div class="r"><span>KD</span><i style="width:22.1%"></i><b>6,2 %</b><b>22</b></div>
+   <div class="r"><span>MP</span><i style="width:21.8%"></i><b>6,1 %</b><b>22</b></div>
+   <div class="r me"><span>L</span><i style="width:18.9%"></i><b>5,3 %</b><b>19</b></div>
+  </div>
+  <p class="small rv" style="left:1040px;top:780px;width:480px;--d:.4s">Röster och mandat efter avslutad rösträkning, Valmyndigheten via TT.</p>
+ </section>
+
+ <!-- Slut -->
+ <section class="st b" id="s14" style="left:1900px;top:7000px;width:1600px;height:900px">
+  <div class="panel" style="left:0;top:0;width:1600px;height:900px;padding:0"></div>
+  <svg class="fb" viewBox="-180 -620 360 640" style="right:290px;bottom:0;width:190px;height:338px" aria-hidden="true"><use href="#bf" transform="rotate(-8)"/></svg>
+  <svg class="fb" viewBox="-180 -620 360 640" style="right:70px;bottom:0;width:260px;height:462px" aria-hidden="true"><use href="#bf" transform="rotate(6)"/></svg>
+  <img class="rv" src="img/logo-vit.png" alt="Liberalernas logotyp" style="left:1120px;top:100px;height:230px;width:auto;--d:.2s">
+  <div style="left:100px;top:130px;width:1000px">
+   <h2 class="hero rv" style="--d:.1s">Tack för oss!</h2>
+  </div>
+ </section>
+</div>
+</div>
+
+<nav id="bar" aria-label="Presentation">
+ <button id="bPrev" aria-label="Föregående">‹</button>
+ <button id="bNext" aria-label="Nästa">›</button>
+ <span id="pos">1/19 Start</span>
+ <button id="bAll" aria-pressed="false">Översikt</button>
+ <button id="bEdit" aria-pressed="false">Bilder</button>
+ <button id="bText" aria-pressed="false">Text</button>
+ <button id="bCopy" class="tx">Kopiera ändringar</button>
+ <button id="bReset" class="tx">Återställ text</button>
+ <button id="bFs">Helskärm</button>
+</nav>
+<div id="prog"></div>
+<div id="editmsg">Bildläge: tryck på en ruta för att lägga in eller byta en bild, eller på filmrutan för att välja en videofil. Bilderna sparas på den här enheten. Tryck på Bilder igen för att avsluta.</div>
+<div id="toast"></div>
+<div id="txtmsg">Textläge: tryck på en text och skriv. Ändringarna sparas på den här enheten. Tryck på Text igen när du är klar.</div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div><p id="dlgT">Kopiera texten nedan.</p><textarea id="dlgTx" readonly></textarea><button id="dlgX">Stäng</button></div></div>
+<div id="rot">Vrid telefonen för bäst visning.</div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let sdb=null,assets=null,canWrite=true,shared=false;
+const stage=$('stage'),world=$('world');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)document.documentElement.classList.add('anim');
+
+const steps=[
+ {id:'s0',n:'Start'},{id:'s1',n:'Partiledare'},{id:'s2',n:'Ministrar'},
+ {id:'hist',n:'Historia'},
+ {id:'hist',n:'Rötterna',r:[-50,40,1500,1000]},
+ {id:'hist',n:'Splittring och enande',r:[1260,40,1720,1000]},
+ {id:'hist',n:'Nya namn',r:[2950,40,1250,1000]},
+ {id:'s4',n:'Regeringar'},{id:'s5',n:'Ideologi'},{id:'s6',n:'Skolan'},{id:'s7',n:'Välfärd och ekonomi'},
+ {id:'s8',n:'Arbete och värderingar'},{id:'s9',n:'Fyra budskap'},{id:'sV',n:'Valfilmen'},{id:'s10',n:'Skolan först'},
+ {id:'s11',n:'Starkare ekonomi'},{id:'s12',n:'En enklare vardag'},{id:'sS',n:'Sociala medier'},{id:'s13',n:'Valet 2026'},{id:'sR',n:'Riksdagen'},
+ {id:'s14',n:'Tack'},{all:1,n:'Översikt'}];
+const LAST=steps.length-1;
+
+const rectOf=st=>{
+ if(st.all)return{x:-100,y:0,w:world.offsetWidth+200,h:world.offsetHeight};
+ const e=$(st.id),x=e.offsetLeft,y=e.offsetTop;
+ return st.r?{x:x+st.r[0],y:y+st.r[1],w:st.r[2],h:st.r[3]}:{x,y,w:e.offsetWidth,h:e.offsetHeight};
+};
+const fit=r=>{const vw=stage.clientWidth,vh=stage.clientHeight;return{x:r.x+r.w/2,y:r.y+r.h/2,s:Math.min(vw/r.w,vh/r.h)*.97}};
+const apply=c=>{const vw=stage.clientWidth,vh=stage.clientHeight;world.style.transform=`translate(${vw/2-c.x*c.s}px,${vh/2-c.y*c.s}px) scale(${c.s})`};
+
+let cam=null,cur=0,raf=0,back=0;
+function fly(to){
+ cancelAnimationFrame(raf);
+ if(!cam||reduce){cam=to;apply(cam);return}
+ const from={...cam},vw=stage.clientWidth;
+ const d=Math.hypot(to.x-from.x,to.y-from.y)*Math.min(from.s,to.s);
+ const bump=d>vw*.6?Math.min(1.4,Math.log(d/(vw*.6))*.75):0;
+ const D=1050+Math.min(1000,d*.3),t0=performance.now(),l0=Math.log(from.s),l1=Math.log(to.s);
+ world.classList.add('moving');
+ const tick=now=>{
+  const t=Math.min(1,(now-t0)/D);
+  const e=t<.5?4*t*t*t:1-((2-2*t)**3)/2;
+  cam={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,s:Math.exp(l0+(l1-l0)*e-bump*Math.sin(Math.PI*e))};
+  apply(cam);
+  if(t<1)raf=requestAnimationFrame(tick);else world.classList.remove('moving');
+ };
+ raf=requestAnimationFrame(tick);
+}
+function go(i){
+ i=Math.max(0,Math.min(LAST,i));
+ if(i===LAST&&cur!==LAST)back=cur;
+ cur=i;const st=steps[i];document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
+ fly(fit(rectOf(st)));
+ if(st.all)document.querySelectorAll('.st').forEach(e=>e.classList.add('seen'));else $(st.id).classList.add('seen');
+ $('pos').textContent=`${i+1}/${steps.length} ${st.n}`;
+ $('prog').style.width=(i/LAST*100)+'%';
+ $('bAll').setAttribute('aria-pressed',String(i===LAST));
+ document.body.classList.toggle('started',i>0);
+}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+const toggleAll=()=>go(cur===LAST?back:LAST);
+
+/* bildläge */
+let editing=false,pick=null,texting=false;
+function setEdit(v){if(v&&texting)setText(false);editing=v;document.body.classList.toggle('edit',v);$('bEdit').setAttribute('aria-pressed',String(v))}
+let toastT=0;
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),4200)};
+const fsFail=()=>toast('Helskärm går inte i den här vyn. Vrid iPaden till liggande läge, så fyller presentationen skärmen.');
+const fs=()=>{const d=document,el=d.documentElement;
+ try{
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+  const f=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!f){fsFail();return}
+  const p=f.call(el);if(p&&p.catch)p.catch(fsFail);
+ }catch(e){fsFail()}
+};
+
+document.addEventListener('keydown',e=>{
+ if(e.target&&(e.target.tagName==='VIDEO'))return;
+ if(e.target&&e.target.isContentEditable){if(e.key==='Escape'||(e.key==='Enter'&&!e.shiftKey)){e.preventDefault();e.target.blur()}return}
+ if($('dlg').classList.contains('on'))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home')go(0);
+ else if(k==='End')go(LAST-1);
+ else if(k==='o'||k==='O')toggleAll();
+ else if(k==='f'||k==='F')fs();
+ else if(k==='b'||k==='B')setEdit(!editing);
+ else if(k==='Escape'&&editing)setEdit(false);
+});
+$('bPrev').onclick=prev;$('bNext').onclick=next;$('bAll').onclick=toggleAll;$('bEdit').onclick=()=>setEdit(!editing);$('bFs').onclick=fs;
+
+let px=0,py=0,swiped=false;
+stage.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;swiped=false});
+stage.addEventListener('touchmove',e=>{if(!texting&&!e.target.closest('video'))e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+stage.addEventListener('pointerup',e=>{if(texting||e.target.closest('video'))return;const dx=e.clientX-px;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-py)){swiped=true;dx<0?next():prev()}});
+stage.addEventListener('click',e=>{
+ if(swiped||editing||texting||e.target.closest('a,video'))return;
+ if(cur===LAST){const s=e.target.closest('.st');if(s){const j=steps.findIndex(x=>x.id===s.id);if(j>=0){go(j);return}}go(back);return}
+ e.clientX<stage.clientWidth*.22?prev():next();
+});
+
+let idleT=0;
+const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2600)};
+document.addEventListener('mousemove',wake);document.addEventListener('pointerdown',wake);wake();
+
+addEventListener('resize',()=>{cancelAnimationFrame(raf);world.classList.remove('moving');cam=fit(rectOf(steps[cur]));apply(cam)});
+
+/* bilder: lagras i webbläsaren */
+let db=null;
+const slots=k=>document.querySelectorAll(`.slot[data-slot="${CSS.escape(k)}"]`);
+function show(k,blob){for(const s of slots(k)){const vid=s.querySelector('video');if(vid){if(vid.dataset.u)URL.revokeObjectURL(vid.dataset.u);const u=URL.createObjectURL(blob);vid.src=u;vid.dataset.u=u;s.classList.add('has','own');continue}const img=s.querySelector('img');if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);const u=URL.createObjectURL(blob);img.src=u;img.dataset.u=u;s.classList.add('has','own')}}
+function clear(k){for(const s of slots(k)){const vid=s.querySelector('video');if(vid){vid.pause();if(vid.dataset.u)URL.revokeObjectURL(vid.dataset.u);delete vid.dataset.u;s.classList.remove('own');if(vid.dataset.def){vid.src=vid.dataset.def}else{vid.removeAttribute('src');vid.load();s.classList.remove('has')}continue}const img=s.querySelector('img');if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);delete img.dataset.u;s.classList.remove('own');if(img.dataset.def){img.src=img.dataset.def}else{img.removeAttribute('src');s.classList.remove('has')}}try{db&&db.transaction('img','readwrite').objectStore('img').delete(k)}catch(e){}if(shared&&canWrite){sdb.doc('slots/'+k).delete().catch(()=>{})}}
+function storeLocal(k,blob){show(k,blob);try{db&&db.transaction('img','readwrite').objectStore('img').put(blob,k)}catch(e){}}
+async function shareSlot(k,blob){
+ if(blob.size>20*1024*1024){storeLocal(k,blob);toast('Filen är större än 20 MB, så den sparas bara på den här enheten.');return}
+ show(k,blob);toast('Laddar upp …');
+ try{const r=await assets.upload(blob);await sdb.doc('slots/'+k).set({id:String(r.id)});toast('Sparat för alla.')}
+ catch(e){storeLocal(k,blob);toast('Kunde inte dela filen. Den sparas bara på den här enheten.')}
+}
+function store(k,blob){if(shared&&canWrite&&assets){shareSlot(k,blob);return}storeLocal(k,blob)}
+try{
+ const rq=indexedDB.open('liberalerna-presentation',1);
+ rq.onupgradeneeded=()=>rq.result.createObjectStore('img');
+ rq.onsuccess=()=>{db=rq.result;if(window.__onDb){try{window.__onDb()}catch(e){}}try{const os=db.transaction('img').objectStore('img');const c=os.openCursor();c.onsuccess=()=>{const r=c.result;if(r){if(r.value instanceof Blob)show(String(r.key),r.value);r.continue()}}}catch(e){}};
+}catch(e){}
+const inp=$('file');
+const okType=(k,f)=>k.startsWith('v-')?f.type.startsWith('video/'):f.type.startsWith('image/');
+inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(f&&pick){if(okType(pick,f))store(pick,f);else toast(pick.startsWith('v-')?'Välj en videofil, till exempel MP4.':'Välj en bildfil.')}inp.value=''});
+document.querySelectorAll('.slot').forEach(s=>{
+ const k=s.dataset.slot;
+ s.addEventListener('click',e=>{if(!editing)return;e.stopPropagation();if(e.target.closest('.rm')){clear(k);return}pick=k;inp.accept=k.startsWith('v-')?'video/*':'image/*';inp.click()});
+ s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});
+ s.addEventListener('dragleave',()=>s.classList.remove('over'));
+ s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&okType(k,f))store(k,f)});
+});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
+
+/* blåsippor i bakgrunden mellan stationerna */
+try{
+ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const R=[...document.querySelectorAll('.st')].map(e=>({x:e.offsetLeft-60,y:e.offsetTop-150,w:e.offsetWidth+120,h:e.offsetHeight+300}));
+ const WW=world.offsetWidth,WH=world.offsetHeight;
+ const topEdge=x=>3010-x*130/7800, lightEdge=x=>4340-x*110/7800;
+ let h='',n=0,tries=0;const placed=[];
+ while(n<70&&tries<9000){
+  tries++;
+  const sc=.35+rnd()*.6,x=-200+rnd()*(WW+400),y=-100+rnd()*(WH+300);
+  const box={x:x-170*sc,y:y-560*sc,w:340*sc,h:560*sc};
+  const hit=q=>box.x<q.x+q.w&&box.x+box.w>q.x&&box.y<q.y+q.h&&box.y+box.h>q.y;
+  if(R.some(hit)||placed.some(hit))continue;
+  const te=topEdge(x),le=lightEdge(x);
+  if((box.y<te&&y>te-20)||(box.y<le&&y>le-20))continue;
+  const zone=y>le?'fl l':y>te?'fl d':'fl';
+  h+=`<use href="#bf" class="${zone}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd()*30-15).toFixed(1)}) scale(${sc.toFixed(2)})"/>`;
+  placed.push({x:box.x-40,y:box.y-40,w:box.w+80,h:box.h+80});n++;
+ }
+ $('bgfl').innerHTML=h;
+}catch(e){}
+
+/* myntstaplar */
+try{
+ let c='<ellipse cx="160" cy="144" rx="150" ry="6" fill="#003468"/>';
+ for(const [cx,n] of [[60,3],[160,5],[260,8]]){
+  for(let j=0;j<n;j++){const by=140-j*14;c+=`<ellipse cx="${cx}" cy="${by}" rx="40" ry="10" fill="#E3B800"/><rect x="${cx-40}" y="${by-14}" width="80" height="14" fill="#E3B800"/><ellipse cx="${cx}" cy="${by-14}" rx="40" ry="10" fill="#FFD100"/>`}
+  c+=`<ellipse cx="${cx}" cy="${140-n*14}" rx="26" ry="5" fill="#FFE45C"/>`;
+ }
+ $('coins').innerHTML=c;
+}catch(e){}
+
+/* riksdagens halvcirkel */
+try{
+ const parties=[['V',30],['S',99],['MP',22],['C',25],['L',19],['KD',22],['M',70],['SD',62]];
+ const total=349,rows=9,cx=450,cy=448,r0=150,r1=420;
+ const radii=[...Array(rows)].map((_,k)=>r0+k*(r1-r0)/(rows-1));
+ const sum=radii.reduce((a,b)=>a+b,0);
+ const counts=radii.map(r=>Math.round(total*r/sum));
+ counts[rows-1]+=total-counts.reduce((a,b)=>a+b,0);
+ const seats=[];
+ radii.forEach((r,k)=>{const n=counts[k];for(let i=0;i<n;i++){const a=Math.PI*(1-i/(n-1));seats.push({a,r})}});
+ seats.sort((p,q)=>q.a-p.a||p.r-q.r);
+ let h='',idx=0;
+ for(const [name,n] of parties){for(let i=0;i<n;i++,idx++){const s=seats[idx];const x=cx+s.r*Math.cos(s.a),y=cy-s.r*Math.sin(s.a);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" fill="${name==='L'?'#0064B0':'#C3D8EC'}"/>`}}
+ h+=`<text x="${cx}" y="${cy-20}" text-anchor="middle" font-size="64" font-weight="900" fill="#0064B0">19</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="24" font-weight="600" fill="#0A2647">liberala ledamöter</text>`;
+ $('hemi').innerHTML=h;
+}catch(e){}
+
+/* textläge */
+const TKEY='liberalerna-text-v1';
+const tels=[...world.querySelectorAll('.st')].flatMap(st=>[...st.querySelectorAll('h1,h2,h3,p,li,.yr,.strand,.pill,.chips span,.ph b,.ph i,.ph span,.isk em,.isk span,.seats span,.seats b,.gov .row span,.gov .axis b')].filter(el=>el.children.length===0&&!el.closest('svg')&&el.textContent.trim()).map((el,i)=>{el.dataset.tid=st.id+':'+i;el.dataset.orig=el.textContent;return el}));
+let edits={};
+try{edits=JSON.parse(localStorage.getItem(TKEY)||'{}')||{}}catch(e){edits={}}
+for(const el of tels){const x=edits[el.dataset.tid];if(x&&x.o===el.dataset.orig)el.textContent=x.n}
+const saveT=()=>{let ok=false;
+ try{localStorage.setItem(TKEY,JSON.stringify(edits));ok=true}catch(e){}
+ try{if(db){db.transaction('img','readwrite').objectStore('img').put(JSON.stringify(edits),'__text__');ok=true}}catch(e){}
+ return ok};
+const applyEdits=()=>{for(const el of tels){const x=edits[el.dataset.tid];if(x&&x.o===el.dataset.orig&&document.activeElement!==el)el.textContent=x.n}};
+const loadIdbText=()=>{try{const g=db.transaction('img').objectStore('img').get('__text__');g.onsuccess=()=>{if(typeof g.result==='string'){try{const o=JSON.parse(g.result);if(o&&typeof o==='object'){edits=Object.assign({},o,edits);applyEdits()}}catch(e){}}}}catch(e){}};
+if(db)loadIdbText();else window.__onDb=loadIdbText;
+let lastT='';
+const chain={};
+const pushText=(tid,o,n)=>{const ref=sdb.doc('texts/'+tid);const run=()=>(n===null||n===o?ref.delete():ref.set({o,n}));const p=(chain[tid]||Promise.resolve()).catch(()=>{}).then(run);chain[tid]=p;return p};
+const record=(el,final)=>{const t=el.textContent,tid=el.dataset.tid;if(t===el.dataset.orig)delete edits[tid];else edits[tid]={o:el.dataset.orig,n:t};const ok=saveT();
+ if(!final||lastT===tid+t)return;lastT=tid+t;
+ if(shared&&canWrite){pushText(tid,el.dataset.orig,t).then(()=>toast('Sparat för alla.'),()=>toast('Kunde inte spara för alla just nu. Ändringen finns kvar på den här enheten.'))}
+ else toast(ok?'Sparat på den här enheten.':'Kunde inte spara här.')};
+for(const el of tels){el.addEventListener('input',()=>record(el,false));el.addEventListener('blur',()=>record(el,true));el.addEventListener('click',e=>{if(texting)e.stopPropagation()})}
+function setText(v){
+ if(v&&editing)setEdit(false);
+ texting=v;document.body.classList.toggle('textedit',v);$('bText').setAttribute('aria-pressed',String(v));
+ for(const el of tels){if(v){el.contentEditable='plaintext-only';if(el.contentEditable!=='plaintext-only')el.contentEditable='true';el.spellcheck=true}else{el.removeAttribute('contenteditable')}}
+ if(!v&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
+$('bText').onclick=()=>setText(!texting);
+let armT=0;
+$('bReset').onclick=()=>{const n=Object.keys(edits).length;if(!n){toast('Det finns inga ändringar att återställa.');return}const b=$('bReset');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tryck igen för att återställa';clearTimeout(armT);armT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Återställ text'},3500);return}delete b.dataset.arm;b.textContent='Återställ text';if(shared&&canWrite){for(const tid of Object.keys(edits))pushText(tid,'',null)}for(const el of tels)el.textContent=el.dataset.orig;edits={};saveT();toast(`${n} ändringar återställda.`)};
+const report=()=>Object.values(edits).map(x=>`"${x.o}"\n→ "${x.n}"`).join('\n\n');
+$('bCopy').onclick=()=>{
+ const t=report();if(!t){toast('Du har inte ändrat någon text än.');return}
+ const fallback=()=>{$('dlgTx').value=t;$('dlg').classList.add('on');$('dlgTx').focus();$('dlgTx').select()};
+ try{navigator.clipboard.writeText(t).then(()=>toast('Ändringarna är kopierade.'),fallback)}catch(e){fallback()}
+};
+$('dlgX').onclick=()=>$('dlg').classList.remove('on');
+
+/* delad lagring: text, bilder och video för alla som har presentationen */
+(async()=>{
+ try{sdb=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){sdb=null}
+ if(!sdb)return;
+ try{assets=await window.claude.use('assets')}catch(e){assets=null}
+ try{const u=await window.claude.use('user');if(u&&u.can){const c=await u.can('data.write');if(c===false)canWrite=false}}catch(e){}
+ shared=true;
+ if(!canWrite){$('bEdit').style.display='none';$('bText').style.display='none';$('bCopy').style.display='none';$('bReset').style.display='none'}
+ $('txtmsg').textContent='Textläge: tryck på en text och skriv. Ändringarna sparas för alla som har presentationen. Tryck på Text igen när du är klar.';
+ $('editmsg').textContent='Bildläge: tryck på en ruta för att lägga in eller byta en bild, eller på filmrutan för att välja en video (max 20 MB). Det sparas för alla. Tryck på Bilder igen när du är klar.';
+ const byTid={};for(const el of tels)byTid[el.dataset.tid]=el;
+ let first=true;
+ sdb.collection('texts').onSnapshot(snap=>{
+  for(const ch of snap.docChanges()){
+   const tid=ch.doc.id,el=byTid[tid],d=ch.doc.data()||{};
+   if(ch.type==='removed'){delete edits[tid];if(el&&document.activeElement!==el)el.textContent=el.dataset.orig;continue}
+   if(typeof d.o==='string'&&typeof d.n==='string'){edits[tid]={o:d.o,n:d.n};if(el&&el.dataset.orig===d.o&&document.activeElement!==el)el.textContent=d.n}
+  }
+  if(first&&!snap.metadata.fromCache){first=false;
+   if(canWrite){const inDb=new Set(snap.docs.map(x=>x.id));for(const [tid,x] of Object.entries(edits)){if(!inDb.has(tid)&&byTid[tid])pushText(tid,x.o,x.n).catch(()=>{})}}
+  }
+  saveT();
+ },()=>{});
+ const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_.:-]{1,200}$/.test(v);
+ sdb.collection('slots').onSnapshot(snap=>{
+  for(const ch of snap.docChanges()){
+   const k=ch.doc.id,d=ch.doc.data()||{};
+   for(const sl of slots(k)){
+    const m=sl.querySelector('video')||sl.querySelector('img');if(!m)continue;
+    if(ch.type==='removed'||!okId(d.id)){if(m.dataset.shared){delete m.dataset.shared;if(m.dataset.def){m.src=m.dataset.def;sl.classList.remove('own')}else{m.removeAttribute('src');sl.classList.remove('has','own')}}continue}
+    m.src='/_blob/'+d.id;m.dataset.shared='1';sl.classList.add('has','own');
+   }
+  }
+ },()=>{});
+})();
+
+go(0);
+}
+</script>
+</body>
+</html>
