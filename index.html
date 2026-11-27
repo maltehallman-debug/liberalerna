@@ -26,8 +26,8 @@
 html,body{height:100%;margin:0}
 body{background:var(--blue);color:#fff;font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 #stage{position:fixed;inset:0;overflow:hidden;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#world{position:absolute;left:0;top:0;width:7800px;height:8100px;transform-origin:0 0}
-#bg{position:absolute;inset:0;width:7800px;height:8100px;overflow:visible}
+#world{position:absolute;left:0;top:0;width:12000px;height:3900px;transform-origin:0 0}
+#bg{position:absolute;inset:0;width:12000px;height:3900px;overflow:visible}
 .fl{--fp:#2A84D0;--fp2:#3B92DA;--fc:#8CC4EE;--fs:#1C74C0}
 .fl.d{--fp:#0F5FA6;--fp2:#1A69AF;--fc:#4F97D2;--fs:#0B5596}
 .fl.l{--fp:#D2E6F7;--fp2:#DCEDFA;--fc:#FFFFFF;--fs:#DDEBF7}
@@ -183,15 +183,15 @@ body.edit #editmsg{display:block}
 
 <div id="stage">
 <div id="world">
- <svg id="bg" viewBox="0 0 7800 8100" aria-hidden="true">
+ <svg id="bg" viewBox="0 0 12000 3900" aria-hidden="true">
   <rect x="-4000" y="-4000" width="15800" height="14900" fill="#0064B0"/>
-  <polygon points="-4000,3010 11800,2880 11800,4230 -4000,4340" fill="#00498A"/>
-  <polygon points="-4000,4340 11800,4230 11800,10900 -4000,10900" fill="#EAF4FC"/>
+  <polygon points="6460,1330 16000,1290 16000,2560 6540,2580" fill="#00498A"/>
+  <polygon points="-4000,1340 6460,1330 6540,2580 16000,2560 16000,10900 -4000,10900" fill="#EAF4FC"/>
   <g id="bgfl"></g>
  </svg>
 
  <!-- Start -->
- <section class="st b" id="s0" style="left:0;top:200px;width:1600px;height:900px">
+ <section class="st b" id="s0" style="left:0px;top:112px;width:1600px;height:900px">
   <div style="left:100px;top:285px;width:860px">
    <p class="lead rv" style="--d:.1s">En presentation om partiet</p>
    <h1 class="hero rv" style="font-size:156px;margin-top:6px;--d:.2s">Liberalerna</h1>
@@ -201,7 +201,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Partiledare -->
- <section class="st b" id="s1" style="left:1900px;top:120px;width:1600px;height:900px">
+ <section class="st b" id="s1" style="left:1800px;top:112px;width:1600px;height:900px">
   <div class="disc" style="left:110px;top:170px;width:640px;height:640px"></div>
   <div class="slot person has" data-slot="p-simona" style="left:110px;top:40px;width:640px;height:820px;--my:54.88%"><svg class="sil" viewBox="0 0 200 240"><use href="#sil"/></svg><img alt="Simona Mohamsson" src="img/simona.png" data-def="img/simona.png"><button class="rm" aria-label="Ta bort bild">×</button><span class="hint">Byt bild</span></div>
   <div style="left:840px;top:200px;width:680px">
@@ -216,7 +216,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Ministrar -->
- <section class="st b" id="s2" style="left:3800px;top:260px;width:2000px;height:1125px">
+ <section class="st b" id="s2" style="left:3600px;top:0px;width:2000px;height:1125px">
   <div style="left:100px;top:80px;width:1400px">
    <p class="lab rv">Ministrar i regeringen</p>
    <h2 class="h1 rv" style="--d:.1s">Fem liberala ministrar</h2>
@@ -231,7 +231,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Historia -->
- <section class="st b" id="hist" style="left:0;top:1700px;width:4200px;height:1100px">
+ <section class="st b" id="hist" style="left:5800px;top:12px;width:4200px;height:1100px">
   <div style="left:80px;top:70px;width:1300px">
    <p class="lab rv">Historia</p>
    <h2 class="h1 rv" style="font-size:80px;--d:.1s">Delats, enats och bytt namn</h2>
@@ -277,7 +277,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Regeringar -->
- <section class="st b" id="s4" style="left:4600px;top:1800px;width:1600px;height:900px">
+ <section class="st b" id="s4" style="left:10200px;top:112px;width:1600px;height:900px">
   <div style="left:100px;top:90px;width:1400px">
    <p class="lab rv">Makt och inflytande</p>
    <h2 class="h1 rv" style="--d:.1s">Storhetstid, regeringsmakt och Tidö</h2>
@@ -306,7 +306,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Ideologi -->
- <section class="st b" id="s5" style="left:4600px;top:3100px;width:1600px;height:900px">
+ <section class="st b" id="s5" style="left:10200px;top:1500px;width:1600px;height:900px">
   <svg class="rv" viewBox="0 0 340 260" style="left:1180px;top:60px;width:340px;height:260px;--d:.3s" aria-hidden="true">
    <ellipse cx="105" cy="248" rx="96" ry="8" fill="#003468"/>
    <rect x="18" y="222" width="174" height="20" rx="6" fill="#DCEBF8"/>
@@ -337,7 +337,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Skolan -->
- <section class="st b" id="s6" style="left:2800px;top:3200px;width:1600px;height:900px">
+ <section class="st b" id="s6" style="left:8400px;top:1500px;width:1600px;height:900px">
   <svg viewBox="0 0 560 660" style="left:70px;top:130px;width:560px;height:660px" aria-hidden="true">
    <rect x="20" y="628" width="520" height="16" fill="#003A70"/>
    <g><rect x="40" y="530" width="480" height="98" rx="6" fill="#fff"/><rect x="40" y="606" width="480" height="22" fill="#D5E7F6"/><rect x="82" y="530" width="10" height="98" fill="#0064B0"/><rect x="468" y="530" width="10" height="98" fill="#0064B0"/></g>
@@ -361,7 +361,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Ekonomi -->
- <section class="st b" id="s7" style="left:1000px;top:3150px;width:1600px;height:900px">
+ <section class="st b" id="s7" style="left:6600px;top:1500px;width:1600px;height:900px">
   <div style="left:100px;top:70px;width:1400px">
    <p class="lab rv">Välfärd och ekonomi</p>
    <h2 class="h1 rv" style="--d:.1s">Ett skyddsnät, och företag som får växa</h2>
@@ -386,7 +386,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Arbete och värderingar -->
- <section class="st l" id="s8" style="left:0;top:4500px;width:1600px;height:900px">
+ <section class="st l" id="s8" style="left:4800px;top:1500px;width:1600px;height:900px">
   <div style="left:100px;top:90px;width:700px">
    <p class="lab rv">Arbete</p>
    <h2 class="h1 rv" style="--d:.1s">Det ska löna sig att prestera</h2>
@@ -421,7 +421,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Fyra budskap -->
- <section class="st l" id="s9" style="left:1900px;top:4550px;width:1600px;height:900px">
+ <section class="st l" id="s9" style="left:3000px;top:1500px;width:1600px;height:900px">
   <div style="left:100px;top:70px;width:1400px">
    <p class="lab rv">Budskap och kommunikation</p>
    <h2 class="hero rv" style="font-size:170px;color:var(--blue);--d:.1s">Fyra budskap</h2>
@@ -456,7 +456,7 @@ body.edit #editmsg{display:block}
 
 
  <!-- Skolan först -->
- <section class="st l" id="s10" style="left:3800px;top:4500px;width:1800px;height:1012px">
+ <section class="st l" id="s10" style="left:0px;top:2700px;width:1800px;height:1012px">
   <div style="left:100px;top:70px;width:1600px">
    <p class="lab rv">Budskap 1</p>
    <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Skolan först!</h2>
@@ -479,7 +479,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Valfilmen -->
- <section class="st l" id="sV" style="left:0;top:5800px;width:1600px;height:900px">
+ <section class="st l" id="sV" style="left:1200px;top:1500px;width:1600px;height:900px">
   <div style="left:100px;top:70px;width:1400px">
    <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Valfilmen</h2>
   </div>
@@ -498,7 +498,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Starkare ekonomi -->
- <section class="st l" id="s11" style="left:5900px;top:4500px;width:1800px;height:1012px">
+ <section class="st l" id="s11" style="left:2000px;top:2700px;width:1800px;height:1012px">
   <div style="left:100px;top:70px;width:1600px">
    <p class="lab rv">Budskap 2</p>
    <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">Starkare ekonomi!</h2>
@@ -527,7 +527,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Enklare vardag -->
- <section class="st l" id="s12" style="left:6000px;top:5800px;width:1800px;height:1012px">
+ <section class="st l" id="s12" style="left:4000px;top:2700px;width:1800px;height:1012px">
   <div style="left:100px;top:70px;width:1400px">
    <p class="lab rv">Budskap 3</p>
    <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">En enklare vardag!</h2>
@@ -545,7 +545,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Sociala medier -->
- <section class="st l" id="sS" style="left:6000px;top:7000px;width:1600px;height:900px">
+ <section class="st l" id="sS" style="left:6000px;top:2700px;width:1600px;height:900px">
   <div style="left:100px;top:70px;width:1400px">
    <p class="lab rv">Budskap 4</p>
    <h2 class="h1 rv" style="--d:.1s;color:var(--blue)">15-årsgräns på sociala medier</h2>
@@ -572,7 +572,7 @@ body.edit #editmsg{display:block}
  </section>
 
  <!-- Slut -->
- <section class="st b" id="s14" style="left:1900px;top:7000px;width:1600px;height:900px">
+ <section class="st b" id="s14" style="left:7800px;top:2700px;width:1600px;height:900px">
   <div class="panel" style="left:0;top:0;width:1600px;height:900px;padding:0"></div>
   <svg class="fb" viewBox="-180 -620 360 640" style="right:290px;bottom:0;width:190px;height:338px" aria-hidden="true"><use href="#bf" transform="rotate(-8)"/></svg>
   <svg class="fb" viewBox="-180 -620 360 640" style="right:70px;bottom:0;width:260px;height:462px" aria-hidden="true"><use href="#bf" transform="rotate(6)"/></svg>
@@ -747,7 +747,7 @@ try{
  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
  const R=[...document.querySelectorAll('.st')].map(e=>({x:e.offsetLeft-60,y:e.offsetTop-150,w:e.offsetWidth+120,h:e.offsetHeight+300}));
  const WW=world.offsetWidth,WH=world.offsetHeight;
- const topEdge=x=>3010-x*130/7800, lightEdge=x=>4340-x*110/7800;
+ const rowEdge=1335,deepX=6500,deepBottom=2570;
  let h='',n=0,tries=0;const placed=[];
  while(n<70&&tries<9000){
   tries++;
@@ -755,9 +755,8 @@ try{
   const box={x:x-170*sc,y:y-560*sc,w:340*sc,h:560*sc};
   const hit=q=>box.x<q.x+q.w&&box.x+box.w>q.x&&box.y<q.y+q.h&&box.y+box.h>q.y;
   if(R.some(hit)||placed.some(hit))continue;
-  const te=topEdge(x),le=lightEdge(x);
-  if((box.y<te&&y>te-20)||(box.y<le&&y>le-20))continue;
-  const zone=y>le?'fl l':y>te?'fl d':'fl';
+  if((box.y<rowEdge&&y>rowEdge-20)||(box.y<deepBottom&&y>deepBottom-20&&x>deepX-200)||(y>rowEdge&&y<deepBottom+600&&Math.abs(x-deepX)<200))continue;
+  const zone=y<rowEdge?'fl':(y<deepBottom&&x>deepX)?'fl d':'fl l';
   h+=`<use href="#bf" class="${zone}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd()*30-15).toFixed(1)}) scale(${sc.toFixed(2)})"/>`;
   placed.push({x:box.x-40,y:box.y-40,w:box.w+80,h:box.h+80});n++;
  }
